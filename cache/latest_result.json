@@ -1,0 +1,62 @@
+{
+  "dish_name": "Gajar ka Halwa",
+  "mode": "visual_only",
+  "steps": [
+    {
+      "step_number": 2,
+      "timestamp_sec": 2.5,
+      "action": "Grate carrots using a box grater",
+      "ingredient": "Carrot",
+      "quantity_estimate": "1 carrot",
+      "evidence_type": "Visually Counted",
+      "quote_or_reason": "A whole carrot is being grated against a metal box grater onto a glass plate."
+    },
+    {
+      "step_number": 2,
+      "timestamp_sec": 6.0,
+      "action": "Add ghee to pan",
+      "ingredient": "Ghee",
+      "quantity_estimate": "1 small bowl",
+      "evidence_type": "Visually Counted",
+      "quote_or_reason": "A small bowl of ghee being poured into the pan."
+    },
+    {
+      "step_number": 3,
+      "timestamp_sec": 18.5,
+      "action": "Stir grated carrots",
+      "ingredient": "Grated carrots",
+      "quantity_estimate": "1 large panful",
+      "evidence_type": "Visually Counted",
+      "quote_or_reason": "Stirring grated carrots inside the pan."
+    },
+    {
+      "step_number": 4,
+      "timestamp_sec": 35.0,
+      "action": "Add sugar",
+      "ingredient": "Sugar",
+      "quantity_estimate": "1 bowl",
+      "evidence_type": "Approximate",
+      "quote_or_reason": "Pouring a bowl of white sugar into the carrot mixture."
+    },
+    {
+      "step_number": 5,
+      "timestamp_sec": 42.5,
+      "action": "Add milk powder or mawa",
+      "ingredient": "Milk powder",
+      "quantity_estimate": "1 small bowl",
+      "evidence_type": "Approximate",
+      "quote_or_reason": "Pouring powdered ingredient from a small bowl into the halwa."
+    }
+  ],
+  "reasoning_trace": [
+    "🔍 [Scout] Scanning video for sharp motion-spike keyframes...",
+    "📸 [Scout] Extracted 12 keyframes across the video.",
+    "🍲 [Scout] Identified dish: 'Gajar ka Halwa' (5 candidate steps).",
+    "🔎 [Deep Zoom] Ambiguous quantity for 'Carrot' at 2.5s → calling zoom_frames(0.5s–4.5s)",
+    "   ↳ Pulled 9 crisp burst frames for closer inspection.",
+    "   ✅ [Verified] Upgraded 'Carrot' → 1 carrot (Visually Counted)",
+    "🔎 [Deep Zoom] Ambiguous quantity for 'Sugar' at 35.0s → calling zoom_frames(33.0s–37.0s)",
+    "   ↳ Pulled 9 crisp burst frames for closer inspection.",
+    "   ⚠️ [Critic] Kept 'Sugar' as Approximate (refusing to guess)."
+  ]
+}

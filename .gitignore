@@ -1,0 +1,12 @@
+﻿.env
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.pt
+eval_cache/
+eval_runs/
+models_synthetic/
+reports_synthetic/
+uploads/
+*.tmp
