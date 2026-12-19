@@ -1,0 +1,135 @@
+{
+  "chef_edition": {
+    "title": "Traditional Til Gud Laddu",
+    "cuisine_region": "North Indian",
+    "difficulty": "Medium",
+    "prep_time_min": 15,
+    "cook_time_min": 15,
+    "servings": 4,
+    "headnote": "A classic winter sweet made with nutrient-rich sesame seeds and jaggery, delicately scented and shaped into bite-sized festive laddoos.",
+    "ingredients": [
+      {
+        "ingredient": "Sesame seeds (Til)",
+        "metric_qty": "300",
+        "metric_unit": "g",
+        "household_equiv": "2 cups",
+        "prep_note": "cleaned",
+        "source_status": "converted_from_andaaz"
+      },
+      {
+        "ingredient": "Jaggery (Gud)",
+        "metric_qty": "250",
+        "metric_unit": "g",
+        "household_equiv": "1.5 cups",
+        "prep_note": "grated or chopped",
+        "source_status": "converted_from_andaaz"
+      },
+      {
+        "ingredient": "Ghee",
+        "metric_qty": "30",
+        "metric_unit": "g",
+        "household_equiv": "2 tbsp",
+        "prep_note": "",
+        "source_status": "converted_from_andaaz"
+      },
+      {
+        "ingredient": "Cardamom powder",
+        "metric_qty": "3",
+        "metric_unit": "g",
+        "household_equiv": "0.5 tsp",
+        "prep_note": "",
+        "source_status": "chef_completed"
+      }
+    ],
+    "method": [
+      {
+        "step_no": 1,
+        "instruction": "Dry roast the sesame seeds in a heavy-bottomed pan on a low flame until they start to pop slightly and release a nutty aroma.",
+        "heat_level": "Low",
+        "doneness_cue": "Sesame seeds turn slightly golden and smell aromatic.",
+        "chef_tip": "Do not over-roast, or the seeds will turn bitter."
+      },
+      {
+        "step_no": 2,
+        "instruction": "Transfer the roasted sesame seeds onto a plate and set aside.",
+        "heat_level": "Off-heat",
+        "doneness_cue": "Seeds are removed from the hot pan to stop cooking.",
+        "chef_tip": ""
+      },
+      {
+        "step_no": 3,
+        "instruction": "In the same pan, add the ghee and allow it to melt completely.",
+        "heat_level": "Low",
+        "doneness_cue": "Ghee is fully liquefied and warm.",
+        "chef_tip": ""
+      },
+      {
+        "step_no": 4,
+        "instruction": "Add the grated jaggery to the melted ghee and stir continuously until it melts into a smooth syrup.",
+        "heat_level": "Low",
+        "doneness_cue": "Jaggery is completely melted and bubbling lightly.",
+        "chef_tip": "Keep the heat low so the jaggery does not burn or turn hard."
+      },
+      {
+        "step_no": 5,
+        "instruction": "Add the roasted sesame seeds and cardamom powder into the melted jaggery mixture, mixing thoroughly to combine.",
+        "heat_level": "Low",
+        "doneness_cue": "Sesame seeds are evenly coated with the jaggery syrup.",
+        "chef_tip": ""
+      },
+      {
+        "step_no": 6,
+        "instruction": "Remove the mixture from heat, let it cool slightly, and shape into round laddoos with greased hands.",
+        "heat_level": "Off-heat",
+        "doneness_cue": "Mixture is cool enough to handle but warm enough to shape.",
+        "chef_tip": "Apply a little water or ghee to your palms to prevent sticking while shaping."
+      }
+    ]
+  },
+  "gap_diff": [
+    {
+      "ingredient_or_step": "til gud laddu preview",
+      "video_observed": "1-2 pieces",
+      "video_gate_label": "Approximate",
+      "chef_standard": "4 servings total yield",
+      "delta_reason": "Converted vague sample count into a standardized multi-serving recipe output."
+    },
+    {
+      "ingredient_or_step": "sesame seeds",
+      "video_observed": "400-500 g",
+      "video_gate_label": "Approximate",
+      "chef_standard": "300 g",
+      "delta_reason": "Standardized the approximate range to a precise 300g for 4 servings."
+    },
+    {
+      "ingredient_or_step": "ghee",
+      "video_observed": "1-2 tbsp",
+      "video_gate_label": "Approximate",
+      "chef_standard": "2 tbsp (30g)",
+      "delta_reason": "Converted the approximate range into an exact standard culinary measurement."
+    },
+    {
+      "ingredient_or_step": "sesame seeds pouring",
+      "video_observed": "1-2 katori",
+      "video_gate_label": "Approximate",
+      "chef_standard": "2 cups measured",
+      "delta_reason": "Translated regional household measure 'katori' to standard cup equivalents."
+    },
+    {
+      "ingredient_or_step": "shaping laddoos",
+      "video_observed": "2-3 handful",
+      "video_gate_label": "Approximate",
+      "chef_standard": "Shaped into uniform round balls",
+      "delta_reason": "Refined vague visual shaping into clear step-by-step instructions for forming laddoos."
+    }
+  ],
+  "layer5_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "source_recipe": "til_gud_full_recipe.json",
+    "source_video_id": "til_gud",
+    "servings": 4,
+    "source_status_downgrades": 0,
+    "keyframes_embedded": 5,
+    "generated_utc": "2026-12-19T18:30:46+00:00"
+  }
+}

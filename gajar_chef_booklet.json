@@ -1,0 +1,158 @@
+{
+  "chef_edition": {
+    "title": "Traditional Gajar ka Halwa",
+    "cuisine_region": "North Indian",
+    "difficulty": "Medium",
+    "prep_time_min": 20,
+    "cook_time_min": 45,
+    "servings": 4,
+    "headnote": "A rich and comforting winter classic made with tender red carrots, simmered slowly in milk and ghee, then sweetened and finished with dry fruits.",
+    "ingredients": [
+      {
+        "ingredient": "ghee",
+        "metric_qty": "30",
+        "metric_unit": "ml",
+        "household_equiv": "2 tbsp",
+        "prep_note": "",
+        "source_status": "verified_from_video"
+      },
+      {
+        "ingredient": "red carrots",
+        "metric_qty": "500",
+        "metric_unit": "g",
+        "household_equiv": "3 katori",
+        "prep_note": "grated",
+        "source_status": "chef_completed"
+      },
+      {
+        "ingredient": "milk",
+        "metric_qty": "500",
+        "metric_unit": "ml",
+        "household_equiv": "2 cups",
+        "prep_note": "full cream",
+        "source_status": "converted_from_andaaz"
+      },
+      {
+        "ingredient": "sugar",
+        "metric_qty": "100",
+        "metric_unit": "g",
+        "household_equiv": "0.5 cup",
+        "prep_note": "",
+        "source_status": "verified_from_video"
+      },
+      {
+        "ingredient": "mixed dry fruits",
+        "metric_qty": "30",
+        "metric_unit": "g",
+        "household_equiv": "2 tbsp",
+        "prep_note": "chopped",
+        "source_status": "converted_from_andaaz"
+      },
+      {
+        "ingredient": "cardamom powder",
+        "metric_qty": "0.5",
+        "metric_unit": "tsp",
+        "household_equiv": "0.5 tsp",
+        "prep_note": "",
+        "source_status": "chef_completed"
+      }
+    ],
+    "method": [
+      {
+        "step_no": 1,
+        "instruction": "Heat ghee in a heavy-bottomed kadhai over medium heat.",
+        "heat_level": "Medium",
+        "doneness_cue": "Ghee is completely melted and shimmering.",
+        "chef_tip": "Use a heavy-bottomed pan to prevent the halwa from sticking."
+      },
+      {
+        "step_no": 2,
+        "instruction": "Add the grated carrots to the kadhai and sauté well in the ghee for a few minutes.",
+        "heat_level": "Medium",
+        "doneness_cue": "Carrots soften slightly and absorb the ghee.",
+        "chef_tip": ""
+      },
+      {
+        "step_no": 3,
+        "instruction": "Pour in the full cream milk, mix thoroughly with the carrots, and bring to a simmer.",
+        "heat_level": "Medium-high",
+        "doneness_cue": "Milk starts bubbling steadily through the carrots.",
+        "chef_tip": ""
+      },
+      {
+        "step_no": 4,
+        "instruction": "Continue to cook, stirring occasionally, until the milk is completely reduced and absorbed by the carrots.",
+        "heat_level": "Medium",
+        "doneness_cue": "No liquid pooling remains at the bottom of the pan.",
+        "chef_tip": "Scrape down the sides of the pan frequently."
+      },
+      {
+        "step_no": 5,
+        "instruction": "Add the sugar to the reduced carrot mixture and stir continuously as it melts.",
+        "heat_level": "Medium",
+        "doneness_cue": "Sugar dissolves completely and the mixture becomes glossy.",
+        "chef_tip": "Adding sugar after the milk reduces prevents the milk from curdling."
+      },
+      {
+        "step_no": 6,
+        "instruction": "Mix in the chopped dry fruits and cardamom powder, stirring until the halwa comes together.",
+        "heat_level": "Low",
+        "doneness_cue": "Halwa leaves the sides of the kadhai and releases a rich aroma.",
+        "chef_tip": "Serve warm for the best texture and flavor."
+      }
+    ]
+  },
+  "gap_diff": [
+    {
+      "ingredient_or_step": "ghee",
+      "video_observed": "2 bade chammach",
+      "video_gate_label": "Explicit",
+      "chef_standard": "30 ml (2 tbsp)",
+      "delta_reason": "Converted local unit 'bade chammach' into standard metric tablespoons."
+    },
+    {
+      "ingredient_or_step": "grated carrot",
+      "video_observed": "3-4 katori",
+      "video_gate_label": "Approximate",
+      "chef_standard": "500 g",
+      "delta_reason": "Converted approximate katori measure to a precise standardized weight for 4 servings."
+    },
+    {
+      "ingredient_or_step": "milk",
+      "video_observed": "1-2 cup",
+      "video_gate_label": "Approximate",
+      "chef_standard": "500 ml (2 cups)",
+      "delta_reason": "Resolved vague range to a reliable standard quantity required to submerge and boil 500g of carrots."
+    },
+    {
+      "ingredient_or_step": "sugar",
+      "video_observed": "0.5 cup",
+      "video_gate_label": "Explicit",
+      "chef_standard": "100 g (0.5 cup)",
+      "delta_reason": "Retained explicit measure from video and converted to grams for baking/cooking precision."
+    },
+    {
+      "ingredient_or_step": "dry fruits",
+      "video_observed": "adds dry fruits",
+      "video_gate_label": "Explicit",
+      "chef_standard": "30 g (2 tbsp) chopped",
+      "delta_reason": "Added a standardized quantity estimate since the video showed addition without specific amounts."
+    },
+    {
+      "ingredient_or_step": "cardamom powder",
+      "video_observed": "Not shown",
+      "video_gate_label": "Not in video",
+      "chef_standard": "0.5 tsp",
+      "delta_reason": "Added standard aromatic spice typical for Indian halwa recipes to elevate flavor."
+    }
+  ],
+  "layer5_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "source_recipe": "gajar_recipe.json",
+    "source_video_id": "gajarhalwawidaud",
+    "servings": 4,
+    "source_status_downgrades": 1,
+    "keyframes_embedded": 9,
+    "generated_utc": "2026-12-19T18:23:22+00:00"
+  }
+}
