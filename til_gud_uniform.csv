@@ -1,0 +1,6 @@
+window_id,video_id,start_sec,end_sec,trigger_event
+til_gud_u000,til_gud,0.0,6.0,uniform_fallback
+til_gud_u001,til_gud,6.0,12.0,uniform_fallback
+til_gud_u002,til_gud,12.0,18.0,uniform_fallback
+til_gud_u003,til_gud,18.0,24.0,uniform_fallback
+til_gud_u004,til_gud,24.0,29.8,uniform_fallback
