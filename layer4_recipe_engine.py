@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -50,6 +51,7 @@ Rules for every answer:
 - 'action' is a short verb phrase, e.g. 'stirs grated carrot' or 'pours milk'.
 - 'state_change_or_density_note': a visible change in the food (thickening, colour, steam, reduction, bubbling) or null.
 - 'evidence_source': where any quantity came from: audio | on_screen_text | visual_count | visual_estimate | none.
+- 'evidence_ref': a short audio/on-screen quote or supporting frame timestamp, or null when unavailable.
 - 'confidence_reason': one sentence on why you are or are not confident.
 - Never invent a number. A null quantity is a correct, welcome answer."""
 
@@ -74,6 +76,7 @@ class StepOut(BaseModel):
     quantity: Optional[str] = None
     unit: Optional[str] = None
     evidence_source: Literal["audio", "on_screen_text", "visual_count", "visual_estimate", "none"] = "none"
+    evidence_ref: Optional[str] = None
     state_change_or_density_note: Optional[str] = None
     confidence_reason: str
 
@@ -148,7 +151,17 @@ def load_windows(path: Path, video_id_arg: Optional[str], stem: str) -> tuple[pd
         df = df.assign(window_id=[f"{vid}_w{i:03d}" for i in range(len(df))])
     col = next((c for c in LABEL_COLS if c in df.columns), None)
     labels = df[col].map(norm_label) if col else pd.Series([None] * len(df), index=df.index)
-    df = df.assign(_label=labels.fillna("Approximate"), _defaulted=labels.isna())
+    if "label_source" in df.columns:
+        label_sources = df["label_source"].fillna("input_label").astype(str)
+        label_sources = label_sources.mask(label_sources.str.strip() == "", "input_label")
+    else:
+        label_sources = pd.Series(["input_label"] * len(df), index=df.index)
+    label_sources = label_sources.mask(labels.isna(), "default_approximate")
+    df = df.assign(
+        _label=labels.fillna("Approximate"),
+        _defaulted=labels.isna(),
+        _label_source=label_sources,
+    )
     return df.sort_values("start_sec").reset_index(drop=True), vid
 
 
@@ -238,10 +251,13 @@ def enforce_gate(label: str, out: StepOut) -> tuple[Any, Optional[str], Optional
         return None, None, f"Visually Counted label but evidence_source={out.evidence_source}; '{q}' dropped (no count cited)", True
     if label in ("Explicit", "Visually Counted"):
         num = parse_number(q)
+        if label == "Visually Counted" and (num is None or not math.isfinite(num) or not num.is_integer()):
+            return None, None, f"Visually Counted quantity '{q}' must be a whole-number count; quantity and unit stripped", True
+        if num is not None and not math.isfinite(num):
+            return None, unit, f"non-finite quantity '{q}' dropped for a {label} claim", True
         if num is None:
             return None, unit, f"non-numeric quantity '{q}' dropped for a {label} claim", True
-        note = "non-integer count" if label == "Visually Counted" and num != int(num) else None
-        return (int(num) if num == int(num) else num), unit, note, False
+        return (int(num) if num == int(num) else num), unit, None, False
     return q, unit, None, False  # Approximate: keep the range string
 
 
@@ -302,7 +318,8 @@ def main(argv=None) -> int:
         s, e = min(max(0.0, float(w["start_sec"])), duration), min(duration, float(w["end_sec"]))
         label, defaulted = str(w["_label"]), bool(w["_defaulted"])
         base = {"window_id": str(w["window_id"]), "start_sec": round(s, 2), "end_sec": round(e, 2),
-                "duration_sec": round(max(0.0, e - s), 2), "honesty_gate_label": label, "label_defaulted": defaulted}
+                "duration_sec": round(max(0.0, e - s), 2), "honesty_gate_label": label, "label_defaulted": defaulted,
+                "label_source": w.get("_label_source", "input_label"), "evidence_source": None, "evidence_ref": None}
         if e <= s:
             steps.append({**base, "utensil": None, "ingredient": None, "action": None, "quantity": None, "unit": None,
                           "state_change_or_density_note": None, "confidence_reason": "window outside video duration; skipped",
@@ -317,7 +334,8 @@ def main(argv=None) -> int:
                 f"{len(frames)} frames follow" + (", then the window's audio." if audio else ". No audio is available for this window.")
                 + (f"\nPrevious steps (continuity only, never a source of quantities): {prev}" if prev else ""))
         row: dict[str, Any] = {"utensil": None, "ingredient": None, "action": None, "quantity": None, "unit": None,
-                               "state_change_or_density_note": None, "confidence_reason": None, "gate_note": None, "gate_violation": False}
+                               "evidence_source": None, "evidence_ref": None, "state_change_or_density_note": None,
+                               "confidence_reason": None, "gate_note": None, "gate_violation": False}
         if not frames:
             row["confidence_reason"] = "could not decode any frame in this window"
         elif args.dry_run:
@@ -326,7 +344,9 @@ def main(argv=None) -> int:
             try:
                 out: StepOut = call_gemini(client, args.model, SYSTEM, text, frames, audio, StepOut)
                 q, unit, note, violated = enforce_gate(label, out)
+                out_fields = out.model_dump()
                 row.update({"utensil": out.utensil, "ingredient": out.ingredient, "action": out.action, "quantity": q, "unit": unit,
+                            "evidence_source": out_fields.get("evidence_source"), "evidence_ref": out_fields.get("evidence_ref"),
                             "state_change_or_density_note": out.state_change_or_density_note,
                             "confidence_reason": out.confidence_reason, "gate_note": note, "gate_violation": violated})
             except Exception as exc:

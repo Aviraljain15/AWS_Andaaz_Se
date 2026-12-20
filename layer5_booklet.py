@@ -376,6 +376,8 @@ def render_timeline_card(st: dict, thumb: Optional[str]) -> str:
         ("Ingredient", st.get("ingredient")),
         ("Action", st.get("action")),
         ("Quantity", qty or None),
+        ("Label source", st.get("label_source")),
+        ("Evidence", st.get("evidence_source")),
         ("State / density", st.get("state_change_or_density_note")),
     ]
     kv = "".join(f'<div class="kv"><b>{k}:</b> {e(v)}</div>' for k, v in rows if v not in (None, ""))
@@ -429,16 +431,16 @@ def render_html(recipe: dict, out: ChefBookletOut, thumbs: dict, downgrades: int
 </div>"""
 
     legend = ('<div class="legend"><b>Honesty Gate:</b>'
-              '<span class="badge b-explicit">Explicit</span> stated/shown exactly'
+              '<span class="badge b-explicit">Explicit</span> stated in audio/on-screen text'
               '<span class="badge b-visually-counted">Visually Counted</span> countable on screen'
-              '<span class="badge b-approximate">Approximate</span> eyeballed'
+              '<span class="badge b-approximate">Approximate</span> VLM estimate'
               '<span class="badge b-unverifiable">Unverifiable</span> no reliable number</div>')
 
     page1 = f"""
 <section class="page">
   {cover}
   <h2 class="sec">Page 1 &mdash; As Seen in the Video</h2>
-  <p class="sub">Evidence-locked telemetry. Every number below was either observed or stripped by the gate; nothing is invented here.</p>
+  <p class="sub">Policy-filtered extraction: Explicit values are model-reported from audio/on-screen text; Visually Counted values are model-reported visual counts; Approximate values are VLM estimates; Unverifiable entries carry no reliable number. This is not independent verification.</p>
   {legend}
   {''.join(render_timeline_card(s, thumbs.get(s.get("window_id"))) for s in steps)}
 </section>"""
@@ -461,7 +463,7 @@ def render_html(recipe: dict, out: ChefBookletOut, thumbs: dict, downgrades: int
     page2 = f"""
 <section class="page">
   <h2 class="sec">Page 2 &mdash; Chef&rsquo;s Standard Edition</h2>
-  <p class="sub">A kitchen-reliable version, with provenance on every ingredient.</p>
+  <p class="sub">Model-authored standard recipe. Ingredient source tags are checked against telemetry with a heuristic keyword match, not independent verification.</p>
   <div class="headnote">{e(ce.headnote)}</div>
   <div class="meta-row">
     <span class="pill">Prep {e(ce.prep_time_min)} min</span><span class="pill">Cook {e(ce.cook_time_min)} min</span>
@@ -469,7 +471,7 @@ def render_html(recipe: dict, out: ChefBookletOut, thumbs: dict, downgrades: int
     <span class="pill">{e(ce.cuisine_region)}</span>
   </div>
   <div class="legend"><b>Ingredient source:</b>
-    <span class="badge s-verified-from-video">verified from video</span> camera-backed
+    <span class="badge s-verified-from-video">verified from video</span> matched to explicit/count telemetry by heuristic
     <span class="badge s-converted-from-andaaz">converted from andaaz</span> seen, quantity estimated
     <span class="badge s-chef-completed">chef completed</span> chef knowledge</div>
   <table><thead><tr><th>Ingredient</th><th>Metric</th><th>Household</th><th>Prep</th><th>Source</th></tr></thead>
@@ -487,7 +489,7 @@ def render_html(recipe: dict, out: ChefBookletOut, thumbs: dict, downgrades: int
     page3 = f"""
 <section class="page">
   <h2 class="sec">Page 3 &mdash; Video vs. Chef Gap Diff</h2>
-  <p class="sub">How vague or unverifiable video telemetry was upgraded into a reliable recipe.</p>
+  <p class="sub">Shows the model's proposed standardization against telemetry; source-tag downgrades use heuristic keyword matching.</p>
   <table><thead><tr><th>Item</th><th>Video observed</th><th>Gate</th><th>Chef standard</th><th>Why it changed</th></tr></thead>
   <tbody>{gap_rows}</tbody></table>
   <div class="audit-foot">
@@ -503,15 +505,14 @@ def render_html(recipe: dict, out: ChefBookletOut, thumbs: dict, downgrades: int
       <div><b>Dry run:</b> {e(meta.get('dry_run', 'n/a'))}</div>
       <div><b>Labels defaulted:</b> {e(defaulted)}</div>
       <div><b>Gate violations stripped:</b> {e(violations)}</div>
-      <div><b>L5 source-status downgrades:</b> {e(downgrades)}</div>
+      <div><b>L5 source-tag downgrades (heuristic):</b> {e(downgrades)}</div>
       <div><b>Windows:</b> {e(windows)}</div>
       <div><b>Active cooking:</b> {e(active)}s</div>
       <div><b>L4 generated (UTC):</b> {e(meta.get('generated_utc', 'n/a'))}</div>
       <div><b>Booklet generated (UTC):</b> {e(datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S'))}</div>
       <div><b>Video ID:</b> {e(recipe.get('video_id', 'n/a'))}</div>
     </div>
-    <p style="margin:10px 0 0">Page 1 is raw, gated telemetry. Pages 2&ndash;3 are model-authored chef knowledge, tagged by provenance and
-    post-checked in code against the telemetry. The original recipe JSON is never modified.</p>
+    <p style="margin:10px 0 0">Page 1 is policy-filtered telemetry. Pages 2&ndash;3 are model-authored chef knowledge; ingredient source tags are checked with heuristic keyword matches, not independent verification. The original recipe JSON is never modified.</p>
   </div>
 </section>"""
 
@@ -554,7 +555,7 @@ def main() -> None:
     out.chef_edition.servings = args.servings  # code-enforced
     downgrades = enforce_source_status(out, recipe)
     if downgrades:
-        print(f"[L5] Honesty audit: downgraded {downgrades} unsupported source_status claim(s).")
+        print(f"[L5] Source-tag heuristic: downgraded {downgrades} ingredient tag(s) with no telemetry keyword match.")
 
     thumbs: dict = {}
     if args.video:

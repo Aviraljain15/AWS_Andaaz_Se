@@ -1,0 +1,9 @@
+streamlit
+boto3
+pandas
+pyarrow
+numpy
+opencv-python
+pydantic
+google-genai
+ultralytics
