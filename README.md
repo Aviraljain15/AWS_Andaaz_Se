@@ -1,42 +1,39 @@
-# Andaaz Se — Verifiable Recipe Booklets
+# Andaaz Se — Verifiable Recipe Booklet
 
-Andaaz Se turns a cooking video into two views: policy-filtered telemetry from the video and a model-authored standard recipe with a gap diff. The Streamlit app is the active demo.
+Turn cooking videos into transparent, dual-edition recipe booklets backed by a code-enforced Honesty Gate and private Amazon S3 sharing.
 
-## Pipeline
+Most cooking videos teach *andaaz se*—by feel, not grams. Standard vision-language models quietly guess exact quantities and present them as fact. **Andaaz Se** separates what the video actually supports from standardized chef knowledge, producing a printable HTML booklet with explicit provenance tags.
 
-- **L1:** YOLO + BoT-SORT proposes cooking interaction windows. If it produces fewer than two windows, the app makes six-second uniform slices.
-- **L4:** Gemini analyzes sampled frames and, when available, window audio. Code filters quantities according to each window's evidence label. Missing labels default to `Approximate`.
-- **L5:** Gemini writes a chef-standard recipe and gap diff, then creates a self-contained HTML booklet. Source-tag downgrades use heuristic keyword matches.
-- **S3 (optional):** Uploads the source video and three generated artifacts, then provides temporary presigned GET links.
+---
 
-The second Streamlit tab shows pre-generated samples without API calls. `main.py` is a legacy FastAPI/agent path; it does not run this L1 → L4 → L5 booklet pipeline.
+## Architecture
 
-## Setup
-
-Use Python 3.10 or newer:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Install FFmpeg separately and put it on `PATH` for audio extraction. Layer 1 also expects `yolo26n.pt` in the project root; provide the model weights separately if they are not present.
-
-Create a root `.env` with your own values. Do not commit the file:
-
-```dotenv
-GEMINI_API_KEY=replace_with_your_key
-AWS_ACCESS_KEY_ID=replace_with_your_access_key
-AWS_SECRET_ACCESS_KEY=replace_with_your_secret_key
-AWS_REGION=ap-south-1
-S3_BUCKET_NAME=your_private_bucket
-```
-
-The AWS entries are optional when running without S3. Start the active demo with:
-
-```bash
-streamlit run app.py
-```
-
-## Honesty Gate
-
-The current Honesty Gate is code-enforced policy filtering, not independent verification. Explicit and Visually Counted labels rely on model-reported evidence sources; Approximate quantities are VLM estimates; Unverifiable quantities are removed. The output should be reviewed before treating recipe quantities as factual or safety-critical.
+```text
+Cooking Video (.mp4)
+  │
+  ▼
+L1 — Window Tracker (`layer1_tracker.py`)
+  • YOLO + BoT-SORT tracking into active cooking windows
+  • Automatic 6.0s uniform-grid fallback if tracking misses or times out
+  │
+  ▼
+L4 — Honesty-Gated VLM (`layer4_recipe_engine.py`)
+  • Gemini multimodal extraction (video windows + audio)
+  • Code-enforced `enforce_gate()` policy filter:
+      - Explicit / Visually Counted / Approximate / Unverifiable
+      - Strips invalid non-integer quantities on Visually Counted entries
+      - Records `label_source`, `evidence_source`, and `evidence_ref`
+  │
+  ▼
+L5 — Booklet Composer (`layer5_booklet.py`)
+  • Generates a 3-page standalone HTML booklet:
+      - Page 1: As Seen in the Video (policy-filtered telemetry)
+      - Page 2: Chef's Standard Edition (metric + household conversion)
+      - Page 3: Video vs. Chef Gap Diff + Pipeline Audit
+  • Heuristic keyword-match checks on Chef's Edition source tags
+  │
+  ▼
+Amazon S3 (`aws_storage.py`)
+  • Uploads video, `recipe.json`, `chef_booklet.json`, and `booklet.html`
+  • Virtual-hosted addressing (`s3v4`) + private bucket
+  • Generates presigned URLs for inline browser viewing
